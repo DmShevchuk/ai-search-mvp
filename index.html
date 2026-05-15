@@ -1,0 +1,517 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Инвестиции — Прототип</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<!-- ====== РАМКА ТЕЛЕФОНА ====== -->
+<div class="phone-frame">
+    <!-- Dynamic Island -->
+    <div class="dynamic-island"></div>
+
+    <!-- ====== ЭКРАН 1: ПОРТФЕЛЬ ====== -->
+    <div class="screen screen-portfolio active" id="screen-portfolio">
+        <!-- iOS Status Bar -->
+        <div class="status-bar">
+            <span class="status-time">9:41</span>
+            <div class="status-icons">
+                <svg class="status-icon" width="16" height="12" viewBox="0 0 16 12">
+                    <rect x="0" y="6" width="3" height="6" rx="0.5" fill="#000"/>
+                    <rect x="4.5" y="4" width="3" height="8" rx="0.5" fill="#000"/>
+                    <rect x="9" y="1.5" width="3" height="10.5" rx="0.5" fill="#000"/>
+                    <rect x="13.5" y="0" width="2.5" height="12" rx="0.5" fill="#000" opacity="0.3"/>
+                </svg>
+                <svg class="status-icon" width="16" height="12" viewBox="0 0 16 12">
+                    <path d="M8 2C5.5 2 3.2 3 1.5 4.7L0 3.2C2.1 1.2 4.9 0 8 0s5.9 1.2 8 3.2L14.5 4.7C12.8 3 10.5 2 8 2z" fill="#000"/>
+                    <path d="M8 6C6.3 6 4.8 6.7 3.7 7.8L2.2 6.3C3.7 4.8 5.7 4 8 4s4.3.8 5.8 2.3L12.3 7.8C11.2 6.7 9.7 6 8 6z" fill="#000"/>
+                    <circle cx="8" cy="11" r="2" fill="#000"/>
+                </svg>
+                <svg class="status-icon battery" width="27" height="13" viewBox="0 0 27 13">
+                    <rect x="0" y="0.5" width="23" height="12" rx="2.5" stroke="#000" stroke-opacity="0.35" fill="none"/>
+                    <rect x="1.5" y="2" width="20" height="9" rx="1.5" fill="#000"/>
+                    <path d="M24.5 4.5v4a1.5 1.5 0 000-4z" fill="#000" opacity="0.4"/>
+                </svg>
+            </div>
+        </div>
+
+        <!-- Заголовок портфеля -->
+        <div class="portfolio-header">
+            <h1 class="portfolio-title">Инвестиции</h1>
+            <div class="portfolio-subtitle">Брокерский счет | Рубли</div>
+        </div>
+
+        <!-- Баланс -->
+        <div class="portfolio-balance">
+            <div class="balance-amount">6 630,82 ₽</div>
+            <div class="balance-change">
+                <span class="change-arrow">↓</span>
+                <span class="change-amount">948,52 ₽</span>
+                <span class="change-percent">(27,16%)</span>
+                <span class="change-period">За всё время</span>
+                <span class="info-icon">ⓘ</span>
+            </div>
+        </div>
+
+        <!-- Быстрые действия -->
+        <div class="quick-actions">
+            <button class="quick-action-btn">
+                <div class="qa-icon qa-orders">
+                    <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+                        <rect x="3" y="4" width="14" height="2" rx="1" fill="#fff"/>
+                        <rect x="3" y="9" width="14" height="2" rx="1" fill="#fff"/>
+                        <rect x="3" y="14" width="10" height="2" rx="1" fill="#fff"/>
+                    </svg>
+                </div>
+                <span class="qa-label">Заявки</span>
+            </button>
+            <button class="quick-action-btn">
+                <div class="qa-icon qa-deposit">
+                    <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+                        <path d="M10 4v12M6 10l4 4 4-4" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                </div>
+                <span class="qa-label">Пополнить</span>
+            </button>
+            <button class="quick-action-btn">
+                <div class="qa-icon qa-analytics">
+                    <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+                        <polyline points="3,14 7,8 11,11 17,4" stroke="#fff" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                </div>
+                <span class="qa-label">Аналитика</span>
+            </button>
+            <button class="quick-action-btn">
+                <div class="qa-icon qa-more">
+                    <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+                        <circle cx="5" cy="10" r="1.5" fill="#fff"/>
+                        <circle cx="10" cy="10" r="1.5" fill="#fff"/>
+                        <circle cx="15" cy="10" r="1.5" fill="#fff"/>
+                    </svg>
+                </div>
+                <span class="qa-label">Ещё</span>
+            </button>
+        </div>
+
+        <!-- Скроллруемая область -->
+        <div class="content-scroll">
+            <!-- Баннеры -->
+            <div class="banners-scroll">
+                <div class="banner-card banner-dark">
+                    <div class="banner-badge">Новое</div>
+                    <div class="banner-text">Новое приложение<br>Инвестиции 2.0</div>
+                    <div class="banner-subtext">Обновлённый интерфейс</div>
+                </div>
+                <div class="banner-card banner-purple">
+                    <div class="banner-badge">Аналитика</div>
+                    <div class="banner-text">Аналитика<br>портфеля</div>
+                    <div class="banner-subtext">Подробный разбор</div>
+                </div>
+            </div>
+
+            <!-- Фильтры -->
+            <div class="filters-row">
+                <button class="filter-icon-btn">
+                    <svg width="18" height="18" viewBox="0 0 18 18" fill="none">
+                        <path d="M3 4h12M5 9h8M7 14h4" stroke="#8E8E93" stroke-width="1.5" stroke-linecap="round"/>
+                    </svg>
+                </button>
+                <button class="filter-chip active">Все</button>
+                <button class="filter-chip">Акции</button>
+                <button class="filter-chip">Облигации</button>
+                <button class="filter-chip">Фонды</button>
+            </div>
+
+            <!-- Валюта и металлы -->
+            <div class="asset-section">
+                <h3 class="asset-section-title">Валюта и металлы</h3>
+                <div class="portfolio-asset">
+                    <div class="pa-left">
+                        <div class="pa-icon pa-icon-rub">🇷🇺</div>
+                        <div class="pa-info">
+                            <span class="pa-name">Российский рубль</span>
+                        </div>
+                    </div>
+                    <div class="pa-right">
+                        <span class="pa-value">4 087,3 ₽</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Акции -->
+            <div class="asset-section">
+                <h3 class="asset-section-title">Акции</h3>
+                <!-- Аренадата -->
+                <div class="portfolio-asset">
+                    <div class="pa-left">
+                        <div class="pa-icon pa-icon-green"><img src="images/arenadata.png" alt="Аренадата"></div>
+                        <div class="pa-info">
+                            <span class="pa-name">Аренадата</span>
+                            <span class="pa-details">9 шт. · 125,96 ₽ → 96,08 ₽</span>
+                        </div>
+                    </div>
+                    <div class="pa-right">
+                        <span class="pa-value">864,72 ₽</span>
+                        <span class="pa-change negative">↓ 268,92 ₽ (23,72%)</span>
+                    </div>
+                </div>
+                <!-- НЛМК -->
+                <div class="portfolio-asset">
+                    <div class="pa-left">
+                        <div class="pa-icon pa-icon-blue"><img src="images/nlmk.png" alt="НЛМК"></div>
+                        <div class="pa-info">
+                            <span class="pa-name">НЛМК</span>
+                            <span class="pa-details">20 шт. · 117,92 ₽ → 83,94 ₽</span>
+                        </div>
+                    </div>
+                    <div class="pa-right">
+                        <span class="pa-value">1 678,8 ₽</span>
+                        <span class="pa-change negative">↓ 679,6 ₽ (28,82%)</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Плавающая кнопка -->
+            <div class="sort-button">
+                <svg width="14" height="14" viewBox="0 0 14 14" fill="none">
+                    <path d="M7 2v10M4 5l3-3 3 3" stroke="#007AFF" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+                По названию
+            </div>
+        </div>
+
+        <!-- Bottom Navigation -->
+        <div class="bottom-nav" id="bottom-nav-portfolio">
+            <button class="nav-item active" data-screen="portfolio">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+                    <rect x="3" y="3" width="8" height="8" rx="2" stroke="#007AFF" stroke-width="1.5"/>
+                    <rect x="13" y="3" width="8" height="8" rx="2" stroke="#007AFF" stroke-width="1.5"/>
+                    <rect x="3" y="13" width="8" height="8" rx="2" stroke="#007AFF" stroke-width="1.5"/>
+                    <rect x="13" y="13" width="8" height="8" rx="2" stroke="#007AFF" stroke-width="1.5"/>
+                </svg>
+                <span>Портфель</span>
+            </button>
+            <button class="nav-item" data-screen="main">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+                    <circle cx="11" cy="11" r="7" stroke="#8E8E93" stroke-width="1.5"/>
+                    <line x1="16.5" y1="16.5" x2="21" y2="21" stroke="#8E8E93" stroke-width="1.5" stroke-linecap="round"/>
+                </svg>
+                <span>Что купить</span>
+            </button>
+            <button class="nav-item" data-screen="media">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+                    <polygon points="5,3 19,12 5,21" stroke="#8E8E93" stroke-width="1.5" fill="none" stroke-linejoin="round"/>
+                </svg>
+                <span>Медиа</span>
+            </button>
+            <button class="nav-item" data-screen="profile">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+                    <circle cx="12" cy="8" r="4" stroke="#8E8E93" stroke-width="1.5"/>
+                    <path d="M4 21c0-4.4 3.6-8 8-8s8 3.6 8 8" stroke="#8E8E93" stroke-width="1.5" fill="none" stroke-linecap="round"/>
+                </svg>
+                <span>Профиль</span>
+            </button>
+        </div>
+    </div>
+
+    <!-- ====== ЭКРАН 2: ЧТО КУПИТЬ ====== -->
+    <div class="screen screen-main" id="screen-main">
+        <!-- iOS Status Bar -->
+        <div class="status-bar">
+            <span class="status-time">9:41</span>
+            <div class="status-icons">
+                <svg class="status-icon" width="16" height="12" viewBox="0 0 16 12">
+                    <rect x="0" y="6" width="3" height="6" rx="0.5" fill="#000"/>
+                    <rect x="4.5" y="4" width="3" height="8" rx="0.5" fill="#000"/>
+                    <rect x="9" y="1.5" width="3" height="10.5" rx="0.5" fill="#000"/>
+                    <rect x="13.5" y="0" width="2.5" height="12" rx="0.5" fill="#000" opacity="0.3"/>
+                </svg>
+                <svg class="status-icon" width="16" height="12" viewBox="0 0 16 12">
+                    <path d="M8 2C5.5 2 3.2 3 1.5 4.7L0 3.2C2.1 1.2 4.9 0 8 0s5.9 1.2 8 3.2L14.5 4.7C12.8 3 10.5 2 8 2z" fill="#000"/>
+                    <path d="M8 6C6.3 6 4.8 6.7 3.7 7.8L2.2 6.3C3.7 4.8 5.7 4 8 4s4.3.8 5.8 2.3L12.3 7.8C11.2 6.7 9.7 6 8 6z" fill="#000"/>
+                    <circle cx="8" cy="11" r="2" fill="#000"/>
+                </svg>
+                <svg class="status-icon battery" width="27" height="13" viewBox="0 0 27 13">
+                    <rect x="0" y="0.5" width="23" height="12" rx="2.5" stroke="#000" stroke-opacity="0.35" fill="none"/>
+                    <rect x="1.5" y="2" width="20" height="9" rx="1.5" fill="#000"/>
+                    <path d="M24.5 4.5v4a1.5 1.5 0 000-4z" fill="#000" opacity="0.4"/>
+                </svg>
+            </div>
+        </div>
+
+        <!-- Заголовок -->
+        <div class="page-header">
+            <h1 class="page-title">Что купить</h1>
+        </div>
+
+        <!-- Поиск с кнопкой ИИ -->
+        <div class="search-row">
+            <div class="search-bar">
+                <svg class="search-icon" width="16" height="16" viewBox="0 0 16 16">
+                    <circle cx="6.5" cy="6.5" r="5.5" stroke="#8E8E93" stroke-width="1.5" fill="none"/>
+                    <line x1="10.5" y1="10.5" x2="15" y2="15" stroke="#8E8E93" stroke-width="1.5" stroke-linecap="round"/>
+                </svg>
+                <input type="text" class="search-input" placeholder="Компания, бумага, тикер, ISIN" readonly>
+            </div>
+            <button class="ai-button" id="ai-button" title="ИИ-Ассистент">
+                <span class="ai-sparkle">✨</span>
+            </button>
+        </div>
+
+        <!-- Табы -->
+        <div class="tabs-row">
+            <button class="tab active">Подборки</button>
+            <button class="tab">Каталог</button>
+            <button class="tab">Избранное</button>
+        </div>
+
+        <!-- Скроллруемая область контента -->
+        <div class="content-scroll">
+            <!-- Секция "Актуально" -->
+            <div class="section-header">
+                <h2 class="section-title">Актуально</h2>
+            </div>
+            <div class="cards-scroll">
+                <div class="card card-gradient">
+                    <div class="card-badge">Облигации</div>
+                    <div class="card-text">Совкомбанк Факторинг 2Р-06</div>
+                    <div class="card-yield">Доходность до <strong>13,86%</strong></div>
+                </div>
+                <div class="card card-blue">
+                    <div class="card-badge">Акции</div>
+                    <div class="card-text">Сбербанк (SBER)</div>
+                    <div class="card-yield">Дивиденды <strong>18,2 ₽/акция</strong></div>
+                </div>
+                <div class="card card-green">
+                    <div class="card-badge">Фонды</div>
+                    <div class="card-text">Тинькофф Вечный портфель</div>
+                    <div class="card-yield">Прирост <strong>+24,5%</strong> за год</div>
+                </div>
+            </div>
+
+            <!-- Секция "Обзор" -->
+            <div class="section-header">
+                <h2 class="section-title">Обзор</h2>
+            </div>
+            <div class="overview-card">
+                <h3 class="overview-title">Топ покупок</h3>
+                <div class="asset-list">
+                    <div class="asset-item">
+                        <div class="asset-item-left">
+                            <div class="asset-logo"><img src="images/novatek.png" alt="Новатэк"></div>
+                            <div class="asset-info">
+                                <span class="asset-name">Новатэк</span>
+                                <span class="asset-ticker">NVTK</span>
+                            </div>
+                        </div>
+                        <div class="asset-price">
+                            <span class="price-value">1 284,0 ₽</span>
+                            <span class="price-change negative">-1,2%</span>
+                        </div>
+                    </div>
+                    <div class="asset-item">
+                        <div class="asset-item-left">
+                            <div class="asset-logo"><img src="images/sovcombak_factoring.png" alt="Совкомбанк Факторинг"></div>
+                            <div class="asset-info">
+                                <span class="asset-name">Совкомбанк Факторинг 28.04.27</span>
+                                <span class="asset-ticker">Облигация</span>
+                            </div>
+                        </div>
+                        <div class="asset-price">
+                            <span class="price-value">98,2%</span>
+                            <span class="price-change positive">+0,4%</span>
+                        </div>
+                    </div>
+                    <div class="asset-item">
+                        <div class="asset-item-left">
+                            <div class="asset-logo"><img src="images/kontrada_capital.png" alt="Контрада Капитал"></div>
+                            <div class="asset-info">
+                                <span class="asset-name">Контрада Капитал — ВДО</span>
+                                <span class="asset-ticker">Облигация</span>
+                            </div>
+                        </div>
+                        <div class="asset-price">
+                            <span class="price-value">1 012,5 ₽</span>
+                            <span class="price-change positive">+0,8%</span>
+                        </div>
+                    </div>
+                </div>
+                <button class="see-all-btn">Смотреть все →</button>
+            </div>
+        </div>
+
+        <!-- Bottom Navigation -->
+        <div class="bottom-nav" id="bottom-nav-main">
+            <button class="nav-item" data-screen="portfolio">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+                    <rect x="3" y="3" width="8" height="8" rx="2" stroke="#8E8E93" stroke-width="1.5"/>
+                    <rect x="13" y="3" width="8" height="8" rx="2" stroke="#8E8E93" stroke-width="1.5"/>
+                    <rect x="3" y="13" width="8" height="8" rx="2" stroke="#8E8E93" stroke-width="1.5"/>
+                    <rect x="13" y="13" width="8" height="8" rx="2" stroke="#8E8E93" stroke-width="1.5"/>
+                </svg>
+                <span>Портфель</span>
+            </button>
+            <button class="nav-item active" data-screen="main">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+                    <circle cx="11" cy="11" r="7" stroke="#007AFF" stroke-width="1.5"/>
+                    <line x1="16.5" y1="16.5" x2="21" y2="21" stroke="#007AFF" stroke-width="1.5" stroke-linecap="round"/>
+                </svg>
+                <span>Что купить</span>
+            </button>
+            <button class="nav-item" data-screen="media">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+                    <polygon points="5,3 19,12 5,21" stroke="#8E8E93" stroke-width="1.5" fill="none" stroke-linejoin="round"/>
+                </svg>
+                <span>Медиа</span>
+            </button>
+            <button class="nav-item" data-screen="profile">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+                    <circle cx="12" cy="8" r="4" stroke="#8E8E93" stroke-width="1.5"/>
+                    <path d="M4 21c0-4.4 3.6-8 8-8s8 3.6 8 8" stroke="#8E8E93" stroke-width="1.5" fill="none" stroke-linecap="round"/>
+                </svg>
+                <span>Профиль</span>
+            </button>
+        </div>
+    </div>
+
+    <!-- ====== ЭКРАН 3: ИИ-АССИСТЕНТ ====== -->
+    <div class="screen screen-chat" id="screen-chat">
+        <!-- Хедер чата -->
+        <div class="chat-header">
+            <button class="back-button" id="back-button">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+                    <path d="M15 18l-6-6 6-6" stroke="#007AFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+            </button>
+            <div class="chat-header-center">
+                <span class="chat-header-title">ИИ-Ассистент</span>
+            </div>
+            <div class="chat-avatar">
+                <span class="avatar-icon">🤖</span>
+            </div>
+        </div>
+
+        <!-- Тело чата -->
+        <div class="chat-body" id="chat-body">
+            <!-- Сообщения будут добавляться через JS -->
+        </div>
+
+        <!-- Индикатор "печатает..." -->
+        <div class="typing-indicator" id="typing-indicator">
+            <div class="typing-dots">
+                <span class="dot"></span>
+                <span class="dot"></span>
+                <span class="dot"></span>
+            </div>
+            <span class="typing-text">печатает...</span>
+        </div>
+
+        <!-- Инпут чата -->
+        <div class="chat-input-area">
+            <input type="text" class="chat-input" id="chat-input" placeholder="Напишите вопрос...">
+            <button class="send-button" id="send-button">
+                <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+                    <path d="M10 2v16M10 2l5 5M10 2L5 7" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+            </button>
+        </div>
+    </div>
+
+    <!-- ====== ЭКРАН 4: ПОКУПКА ====== -->
+    <div class="screen screen-buy" id="screen-buy">
+        <!-- Хедер -->
+        <div class="buy-header">
+            <button class="back-button" id="buy-back-button">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+                    <path d="M15 18l-6-6 6-6" stroke="#007AFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+            </button>
+            <div class="buy-header-center">
+                <span class="buy-header-title">Покупка</span>
+            </div>
+            <div class="buy-header-spacer"></div>
+        </div>
+
+        <!-- Контент -->
+        <div class="buy-content">
+            <!-- Блок счета -->
+            <div class="buy-card">
+                <div class="buy-account">
+                    <div class="buy-account-icon">₽</div>
+                    <div class="buy-account-info">
+                        <span class="buy-account-label">Брокерский счёт &gt;</span>
+                        <span class="buy-account-balance">4 087,30 ₽</span>
+                    </div>
+                </div>
+                <div class="buy-divider"></div>
+                <div class="buy-position">
+                    <span class="buy-position-label">Текущая позиция</span>
+                    <span class="buy-position-value">0 лотов | 0 шт.</span>
+                </div>
+            </div>
+
+            <!-- Блок актива -->
+            <div class="buy-card">
+                <div class="buy-asset">
+                    <div class="buy-asset-icon" id="buy-asset-icon">
+                        <img src="images/novatek.png" alt="">
+                    </div>
+                    <div class="buy-asset-info">
+                        <span class="buy-asset-name" id="buy-asset-name">Новатэк</span>
+                        <span class="buy-asset-price-label" id="buy-asset-price-label">Продают по 1 284,0 ₽</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Цена последней сделки -->
+            <div class="buy-last-price">
+                Цена последней сделки <span id="buy-last-price">1 284,0</span> ₽
+            </div>
+
+            <!-- Параметры заявки -->
+            <div class="buy-params">
+                <div class="buy-param-card">
+                    <span class="buy-param-label">Тип заявки</span>
+                    <span class="buy-param-value blue">Рыночная &gt;</span>
+                </div>
+                <div class="buy-param-card">
+                    <span class="buy-param-label">Срок <span class="buy-param-info">ⓘ</span></span>
+                    <span class="buy-param-value">Сегодня</span>
+                </div>
+            </div>
+
+            <!-- Поле ввода суммы -->
+            <div class="buy-amount-row">
+                <span class="buy-amount-label">Ввести сумму</span>
+                <input type="text" class="buy-amount-input" id="buy-amount-input" placeholder="0 ₽">
+            </div>
+        </div>
+
+        <!-- Кнопка отправки -->
+        <div class="buy-submit-area">
+            <button class="buy-submit-btn" id="buy-submit-btn" disabled>Отправить заявку</button>
+        </div>
+
+        <!-- Оверлей успешной заявки -->
+        <div class="buy-success-overlay" id="buy-success-overlay">
+            <div class="buy-success-content">
+                <div class="buy-success-checkmark">
+                    <svg width="48" height="48" viewBox="0 0 48 48" fill="none">
+                        <circle cx="24" cy="24" r="22" stroke="#34C759" stroke-width="2.5" fill="none" class="check-circle"/>
+                        <path d="M14 24l7 7 13-13" stroke="#34C759" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" class="check-path"/>
+                    </svg>
+                </div>
+                <div class="buy-success-title">Заявка отправлена</div>
+                <div class="buy-success-text" id="buy-success-text">Заявка на покупку Новатэк создана</div>
+                <div class="buy-success-detail">Статус можно отследить в разделе «Заявки»</div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>

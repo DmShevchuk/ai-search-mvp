@@ -1,0 +1,1720 @@
+/* ============================================================
+   Инвестиции — Прототип мобильного приложения
+   CSS-стили: iOS дизайн, анимации, рамка телефона
+   ============================================================ */
+
+/* === ГЛОБАЛЬНЫЕ СБРОСЫ === */
+*, *::before, *::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+html, body {
+    height: 100%;
+    overflow: hidden;
+}
+
+body {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    background: linear-gradient(135deg, #0f0f1a 0%, #1a1a2e 30%, #16213e 60%, #0f0f1a 100%);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+}
+
+/* === СКРЫТЫЙ СКРОЛЛБАР === */
+::-webkit-scrollbar {
+    display: none;
+}
+* {
+    scrollbar-width: none; /* Firefox */
+}
+
+/* ============================================================
+   РАМКА ТЕЛЕФОНА (iPhone 15 Pro)
+   ============================================================ */
+.phone-frame {
+    position: relative;
+    width: 393px;
+    height: 852px;
+    background: #F2F2F7;
+    border-radius: 50px;
+    overflow: hidden;
+    box-shadow:
+        0 0 0 2px #1a1a1a,
+        0 0 0 4px #333,
+        0 0 0 6px #1a1a1a,
+        0 20px 60px rgba(0, 0, 0, 0.5),
+        0 0 100px rgba(74, 59, 255, 0.08);
+}
+
+/* Dynamic Island */
+.dynamic-island {
+    position: absolute;
+    top: 12px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 126px;
+    height: 36px;
+    background: #000;
+    border-radius: 20px;
+    z-index: 100;
+}
+
+/* ============================================================
+   ЭКРАНЫ — БАЗОВЫЕ СТИЛИ
+   ============================================================ */
+.screen {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    transition: transform 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94),
+                opacity 0.4s ease;
+    will-change: transform, opacity;
+}
+
+.screen.active {
+    transform: translateX(0);
+    opacity: 1;
+    z-index: 10;
+}
+
+/* Для мгновенного переключения между основными экранами */
+.screen.instant-switch {
+    transition: none;
+}
+
+.screen.slide-left {
+    transform: translateX(-30%);
+    opacity: 0;
+    z-index: 5;
+    pointer-events: none;
+}
+
+.screen.slide-right {
+    transform: translateX(100%);
+    opacity: 0;
+    z-index: 5;
+    pointer-events: none;
+}
+
+.screen.hidden {
+    transform: translateX(0);
+    opacity: 0;
+    z-index: 1;
+    pointer-events: none;
+    transition: opacity 0.15s ease;
+}
+
+/* ============================================================
+   ОБЩИЕ КОМПОНЕНТЫ
+   ============================================================ */
+
+/* --- iOS Status Bar --- */
+.status-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 58px 28px 8px 28px;
+    background: #F2F2F7;
+    flex-shrink: 0;
+}
+
+.status-time {
+    font-size: 15px;
+    font-weight: 600;
+    letter-spacing: 0.2px;
+}
+
+.status-icons {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+}
+
+.status-icon {
+    height: 12px;
+}
+
+.status-icon.battery {
+    height: 13px;
+}
+
+/* --- Скроллруемая область --- */
+.content-scroll {
+    flex: 1;
+    overflow-y: auto;
+    overflow-x: hidden;
+    padding: 0 16px 16px;
+    -webkit-overflow-scrolling: touch;
+}
+
+/* --- Bottom Navigation --- */
+.bottom-nav {
+    display: flex;
+    align-items: center;
+    justify-content: space-around;
+    padding: 8px 16px 28px;
+    background: #FFFFFF;
+    border-top: 0.5px solid rgba(0, 0, 0, 0.08);
+    flex-shrink: 0;
+}
+
+.nav-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 3px;
+    border: none;
+    background: transparent;
+    cursor: pointer;
+    padding: 4px 8px;
+    font-family: inherit;
+    transition: opacity 0.2s ease;
+}
+
+.nav-item span {
+    font-size: 10px;
+    color: #8E8E93;
+    font-weight: 500;
+}
+
+.nav-item.active span {
+    color: #007AFF;
+}
+
+.nav-item:hover {
+    opacity: 0.7;
+}
+
+/* ============================================================
+   ЭКРАН 1: ПОРТФЕЛЬ
+   ============================================================ */
+
+/* --- Заголовок портфеля --- */
+.portfolio-header {
+    padding: 4px 20px 4px;
+    background: #F2F2F7;
+    flex-shrink: 0;
+}
+
+.portfolio-title {
+    font-size: 34px;
+    font-weight: 700;
+    color: #000;
+    text-align: center;
+    letter-spacing: -0.5px;
+}
+
+.portfolio-subtitle {
+    text-align: center;
+    font-size: 14px;
+    color: #8E8E93;
+    margin-top: 2px;
+    padding-bottom: 8px;
+}
+
+/* --- Баланс --- */
+.portfolio-balance {
+    padding: 8px 20px 16px;
+    text-align: center;
+    background: #F2F2F7;
+    flex-shrink: 0;
+}
+
+.balance-amount {
+    font-size: 32px;
+    font-weight: 700;
+    color: #000;
+    letter-spacing: -0.5px;
+}
+
+.balance-change {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+    margin-top: 4px;
+    font-size: 14px;
+}
+
+.change-arrow {
+    color: #FF3B30;
+}
+
+.change-amount {
+    color: #FF3B30;
+    font-weight: 500;
+}
+
+.change-percent {
+    color: #FF3B30;
+    font-weight: 500;
+}
+
+.change-period {
+    color: #8E8E93;
+    font-size: 13px;
+}
+
+.info-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    border: 1.5px solid #8E8E93;
+    font-size: 11px;
+    color: #8E8E93;
+    font-style: normal;
+    margin-left: 4px;
+    line-height: 1;
+}
+
+/* --- Быстрые действия --- */
+.quick-actions {
+    display: flex;
+    justify-content: space-around;
+    padding: 12px 16px 16px;
+    background: #F2F2F7;
+    flex-shrink: 0;
+}
+
+.quick-action-btn {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+    border: none;
+    background: transparent;
+    cursor: pointer;
+    font-family: inherit;
+}
+
+.qa-icon {
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.qa-orders {
+    background: linear-gradient(135deg, #7C3AED, #A855F7);
+}
+
+.qa-deposit {
+    background: linear-gradient(135deg, #007AFF, #5AC8FA);
+}
+
+.qa-analytics {
+    background: linear-gradient(135deg, #34C759, #30D158);
+}
+
+.qa-more {
+    background: #E5E5EA;
+}
+
+.qa-more svg {
+    opacity: 0.7;
+}
+
+.qa-label {
+    font-size: 11px;
+    color: #000;
+    font-weight: 500;
+}
+
+/* --- Баннеры --- */
+.banners-scroll {
+    display: flex;
+    gap: 12px;
+    overflow-x: auto;
+    padding: 0 0 8px 0;
+    margin-bottom: 16px;
+    scroll-snap-type: x mandatory;
+    -webkit-overflow-scrolling: touch;
+    scroll-behavior: smooth;
+}
+
+.banner-card {
+    min-width: 260px;
+    padding: 20px;
+    border-radius: 16px;
+    color: #fff;
+    scroll-snap-align: start;
+    flex-shrink: 0;
+    position: relative;
+    overflow: hidden;
+}
+
+.banner-card::after {
+    content: '';
+    position: absolute;
+    top: -30%;
+    right: -20%;
+    width: 120px;
+    height: 120px;
+    background: rgba(255, 255, 255, 0.08);
+    border-radius: 50%;
+}
+
+.banner-dark {
+    background: linear-gradient(135deg, #1a1a3e 0%, #2d2b55 100%);
+}
+
+.banner-purple {
+    background: linear-gradient(135deg, #4A3BFF 0%, #8B5CF6 100%);
+}
+
+.banner-badge {
+    display: inline-block;
+    background: rgba(255, 255, 255, 0.2);
+    padding: 3px 8px;
+    border-radius: 6px;
+    font-size: 11px;
+    font-weight: 600;
+    margin-bottom: 10px;
+}
+
+.banner-text {
+    font-size: 16px;
+    font-weight: 600;
+    line-height: 1.3;
+    margin-bottom: 4px;
+}
+
+.banner-subtext {
+    font-size: 13px;
+    opacity: 0.7;
+}
+
+/* --- Фильтры --- */
+.filters-row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 16px;
+}
+
+.filter-icon-btn {
+    width: 32px;
+    height: 32px;
+    border-radius: 8px;
+    border: 1px solid #E5E5EA;
+    background: #FFFFFF;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    flex-shrink: 0;
+}
+
+.filter-chip {
+    padding: 6px 14px;
+    border-radius: 20px;
+    border: none;
+    font-size: 13px;
+    font-weight: 500;
+    cursor: pointer;
+    font-family: inherit;
+    background: #E5E5EA;
+    color: #000;
+    white-space: nowrap;
+    transition: all 0.2s ease;
+}
+
+.filter-chip.active {
+    background: #2C2C2E;
+    color: #FFFFFF;
+}
+
+/* --- Секции активов --- */
+.asset-section {
+    margin-bottom: 16px;
+}
+
+.asset-section-title {
+    font-size: 15px;
+    font-weight: 600;
+    color: #8E8E93;
+    margin-bottom: 10px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.portfolio-asset {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px 0;
+    border-bottom: 1px solid #F2F2F7;
+}
+
+.portfolio-asset:last-child {
+    border-bottom: none;
+}
+
+.pa-left {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.pa-icon {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 14px;
+    font-weight: 700;
+    color: #fff;
+    flex-shrink: 0;
+    overflow: hidden;
+    background: #E5E5EA;
+}
+
+.pa-icon img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 50%;
+}
+
+.pa-icon-rub {
+    font-size: 20px;
+    background: transparent;
+}
+
+.pa-icon-green {
+    background: #34C759;
+}
+
+.pa-icon-blue {
+    background: #007AFF;
+}
+
+.pa-info {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+}
+
+.pa-name {
+    font-size: 15px;
+    font-weight: 500;
+    color: #000;
+}
+
+.pa-details {
+    font-size: 12px;
+    color: #8E8E93;
+}
+
+.pa-right {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 2px;
+}
+
+.pa-value {
+    font-size: 15px;
+    font-weight: 500;
+    color: #000;
+}
+
+.pa-change {
+    font-size: 12px;
+    font-weight: 500;
+}
+
+.pa-change.negative {
+    color: #FF3B30;
+}
+
+.pa-change.positive {
+    color: #34C759;
+}
+
+/* --- Плавающая кнопка сортировки --- */
+.sort-button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+    padding: 10px 16px;
+    background: #FFFFFF;
+    border-radius: 20px;
+    font-size: 13px;
+    font-weight: 500;
+    color: #007AFF;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.08);
+    margin: 8px auto 16px;
+    width: fit-content;
+    cursor: pointer;
+}
+
+/* ============================================================
+   ЭКРАН 2: ЧТО КУПИТЬ
+   ============================================================ */
+
+/* --- Заголовок страницы --- */
+.page-header {
+    padding: 4px 20px 12px;
+    background: #F2F2F7;
+    flex-shrink: 0;
+}
+
+.page-title {
+    font-size: 34px;
+    font-weight: 700;
+    color: #000;
+    text-align: center;
+    letter-spacing: -0.5px;
+}
+
+/* --- Поиск с кнопкой ИИ --- */
+.search-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 0 16px 12px;
+    background: #F2F2F7;
+    flex-shrink: 0;
+}
+
+.search-bar {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    background: #FFFFFF;
+    border-radius: 12px;
+    padding: 10px 12px;
+    gap: 8px;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
+}
+
+.search-icon {
+    flex-shrink: 0;
+    width: 16px;
+    height: 16px;
+}
+
+.search-input {
+    flex: 1;
+    border: none;
+    outline: none;
+    font-size: 15px;
+    color: #000;
+    background: transparent;
+    font-family: inherit;
+}
+
+.search-input::placeholder {
+    color: #8E8E93;
+}
+
+/* --- Кнопка ИИ --- */
+.ai-button {
+    width: 42px;
+    height: 42px;
+    border-radius: 14px;
+    border: none;
+    background: linear-gradient(135deg, #4A3BFF 0%, #8B5CF6 50%, #C084FC 100%);
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    box-shadow: 0 4px 15px rgba(74, 59, 255, 0.35);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+    position: relative;
+    overflow: hidden;
+    animation: pulse-glow 2.5s ease-in-out infinite;
+}
+
+.ai-button:hover {
+    transform: scale(1.08);
+    box-shadow: 0 6px 20px rgba(74, 59, 255, 0.5);
+}
+
+.ai-button:active {
+    transform: scale(0.95);
+}
+
+.ai-sparkle {
+    font-size: 20px;
+    line-height: 1;
+    filter: drop-shadow(0 0 4px rgba(255, 255, 255, 0.5));
+}
+
+@keyframes pulse-glow {
+    0%, 100% {
+        box-shadow: 0 4px 15px rgba(74, 59, 255, 0.35);
+    }
+    50% {
+        box-shadow: 0 4px 25px rgba(74, 59, 255, 0.6),
+                    0 0 40px rgba(139, 92, 246, 0.3);
+    }
+}
+
+/* --- Табы --- */
+.tabs-row {
+    display: flex;
+    gap: 0;
+    padding: 0 16px 16px;
+    background: #F2F2F7;
+    flex-shrink: 0;
+}
+
+.tab {
+    flex: 1;
+    padding: 8px 12px;
+    border: none;
+    background: transparent;
+    font-size: 14px;
+    font-weight: 500;
+    color: #8E8E93;
+    cursor: pointer;
+    border-radius: 10px;
+    transition: all 0.25s ease;
+    font-family: inherit;
+}
+
+.tab.active {
+    background: #FFFFFF;
+    color: #000;
+    font-weight: 600;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+}
+
+.tab:hover:not(.active) {
+    color: #555;
+}
+
+/* --- Секция "Актуально" --- */
+.section-header {
+    margin-bottom: 12px;
+}
+
+.section-title {
+    font-size: 22px;
+    font-weight: 700;
+    color: #000;
+}
+
+/* Горизонтальный скролл карточек */
+.cards-scroll {
+    display: flex;
+    gap: 12px;
+    overflow-x: auto;
+    padding: 0 0 8px 0;
+    margin-bottom: 24px;
+    scroll-snap-type: x mandatory;
+    -webkit-overflow-scrolling: touch;
+    scroll-behavior: smooth;
+}
+
+.card {
+    min-width: 260px;
+    padding: 20px;
+    border-radius: 16px;
+    color: #fff;
+    scroll-snap-align: start;
+    flex-shrink: 0;
+    position: relative;
+    overflow: hidden;
+}
+
+.card::after {
+    content: '';
+    position: absolute;
+    top: -30%;
+    right: -20%;
+    width: 120px;
+    height: 120px;
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 50%;
+}
+
+.card-gradient {
+    background: linear-gradient(135deg, #4A3BFF 0%, #8B5CF6 100%);
+}
+
+.card-blue {
+    background: linear-gradient(135deg, #007AFF 0%, #5AC8FA 100%);
+}
+
+.card-green {
+    background: linear-gradient(135deg, #34C759 0%, #30D158 100%);
+}
+
+.card-badge {
+    display: inline-block;
+    background: rgba(255, 255, 255, 0.2);
+    padding: 4px 10px;
+    border-radius: 8px;
+    font-size: 12px;
+    font-weight: 600;
+    margin-bottom: 12px;
+    backdrop-filter: blur(4px);
+}
+
+.card-text {
+    font-size: 16px;
+    font-weight: 600;
+    margin-bottom: 8px;
+    line-height: 1.3;
+}
+
+.card-yield {
+    font-size: 14px;
+    opacity: 0.9;
+}
+
+.card-yield strong {
+    font-weight: 700;
+}
+
+/* --- Секция "Обзор" --- */
+.overview-card {
+    background: #FFFFFF;
+    border-radius: 16px;
+    padding: 16px;
+    box-shadow: 0 2px 12px rgba(0, 0, 0, 0.05);
+}
+
+.overview-title {
+    font-size: 18px;
+    font-weight: 700;
+    color: #000;
+    margin-bottom: 14px;
+}
+
+.asset-list {
+    display: flex;
+    flex-direction: column;
+}
+
+.asset-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 12px 0;
+    border-bottom: 1px solid #F2F2F7;
+}
+
+.asset-item:last-child {
+    border-bottom: none;
+}
+
+.asset-item-left {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.asset-logo {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    overflow: hidden;
+    flex-shrink: 0;
+    background: #E5E5EA;
+}
+
+.asset-logo img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 50%;
+}
+
+.asset-info {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+}
+
+.asset-name {
+    font-size: 15px;
+    font-weight: 500;
+    color: #000;
+}
+
+.asset-ticker {
+    font-size: 13px;
+    color: #8E8E93;
+}
+
+.asset-price {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 2px;
+}
+
+.price-value {
+    font-size: 15px;
+    font-weight: 500;
+    color: #000;
+}
+
+.price-change {
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.price-change.positive {
+    color: #34C759;
+}
+
+.price-change.negative {
+    color: #FF3B30;
+}
+
+.see-all-btn {
+    display: block;
+    width: 100%;
+    padding: 12px 0 4px;
+    border: none;
+    background: transparent;
+    color: #007AFF;
+    font-size: 15px;
+    font-weight: 500;
+    cursor: pointer;
+    font-family: inherit;
+    transition: opacity 0.2s ease;
+}
+
+.see-all-btn:hover {
+    opacity: 0.7;
+}
+
+/* ============================================================
+   ЭКРАН 3: ИИ-АССИСТЕНТ (ЧАТ)
+   ============================================================ */
+
+/* --- Хедер чата --- */
+.chat-header {
+    display: flex;
+    align-items: center;
+    padding: 58px 16px 12px;
+    background: #FFFFFF;
+    border-bottom: 0.5px solid rgba(0, 0, 0, 0.08);
+    gap: 8px;
+    flex-shrink: 0;
+}
+
+.back-button {
+    width: 36px;
+    height: 36px;
+    border: none;
+    background: transparent;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 10px;
+    transition: background 0.2s ease;
+}
+
+.back-button:hover {
+    background: #F2F2F7;
+}
+
+.chat-header-center {
+    flex: 1;
+    text-align: center;
+}
+
+.chat-header-title {
+    font-size: 17px;
+    font-weight: 600;
+    color: #000;
+}
+
+.chat-avatar {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #4A3BFF, #8B5CF6);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+.avatar-icon {
+    font-size: 18px;
+}
+
+/* --- Тело чата --- */
+.chat-body {
+    flex: 1;
+    overflow-y: auto;
+    padding: 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    background: #F2F2F7;
+    -webkit-overflow-scrolling: touch;
+}
+
+/* --- Сообщения --- */
+.message {
+    max-width: 85%;
+    padding: 10px 14px;
+    border-radius: 18px;
+    font-size: 15px;
+    line-height: 1.45;
+    animation: fadeInUp 0.3s ease;
+    word-wrap: break-word;
+}
+
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Сообщения ИИ — слева */
+.message.ai {
+    align-self: flex-start;
+    background: #FFFFFF;
+    color: #000;
+    border-bottom-left-radius: 6px;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
+}
+
+/* Расширяем бабл для rich-контента с каруселью */
+.message.ai.has-rich {
+    max-width: 92%;
+    padding: 10px 8px;
+}
+
+/* Сообщения пользователя — справа */
+.message.user {
+    align-self: flex-end;
+    background: #007AFF;
+    color: #FFFFFF;
+    border-bottom-right-radius: 6px;
+    box-shadow: 0 1px 6px rgba(0, 122, 255, 0.25);
+}
+
+/* --- Индикатор "печатает..." --- */
+.typing-indicator {
+    display: none;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 16px;
+    background: #F2F2F7;
+    flex-shrink: 0;
+}
+
+.typing-indicator.visible {
+    display: flex;
+}
+
+.typing-dots {
+    display: flex;
+    gap: 4px;
+}
+
+.typing-dots .dot {
+    width: 7px;
+    height: 7px;
+    background: #8E8E93;
+    border-radius: 50%;
+    animation: typingBounce 1.2s ease-in-out infinite;
+}
+
+.typing-dots .dot:nth-child(2) {
+    animation-delay: 0.15s;
+}
+
+.typing-dots .dot:nth-child(3) {
+    animation-delay: 0.3s;
+}
+
+@keyframes typingBounce {
+    0%, 60%, 100% {
+        transform: translateY(0);
+        opacity: 0.4;
+    }
+    30% {
+        transform: translateY(-5px);
+        opacity: 1;
+    }
+}
+
+.typing-text {
+    font-size: 13px;
+    color: #8E8E93;
+    font-style: italic;
+}
+
+/* --- Инпут чата --- */
+.chat-input-area {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 16px 32px;
+    background: #FFFFFF;
+    border-top: 0.5px solid rgba(0, 0, 0, 0.08);
+    flex-shrink: 0;
+}
+
+.chat-input {
+    flex: 1;
+    padding: 10px 16px;
+    border: 1px solid #E5E5EA;
+    border-radius: 20px;
+    font-size: 15px;
+    font-family: inherit;
+    outline: none;
+    background: #F2F2F7;
+    color: #000;
+    transition: border-color 0.2s ease;
+}
+
+.chat-input:focus {
+    border-color: #007AFF;
+}
+
+.chat-input::placeholder {
+    color: #8E8E93;
+}
+
+.send-button {
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    border: none;
+    background: #007AFF;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    transition: transform 0.2s ease, background 0.2s ease;
+}
+
+.send-button:hover {
+    background: #0066D6;
+    transform: scale(1.05);
+}
+
+.send-button:active {
+    transform: scale(0.92);
+}
+
+.send-button svg {
+    /* Стрелка вверх — SVG уже рисует стрелку вверх */
+}
+
+/* ============================================================
+   RICH UI — КАРТОЧКИ И КАРУСЕЛИ ВНУТРИ ЧАТА
+   ============================================================ */
+
+/* Обёртка для rich-контента внутри сообщения */
+.message .rich-content {
+    margin-top: 10px;
+}
+
+.message .rich-text {
+    margin-bottom: 10px;
+}
+
+/* Карусель внутри чата */
+.chat-carousel {
+    display: flex;
+    gap: 10px;
+    overflow-x: auto;
+    padding: 4px 2px 8px 2px;
+    scroll-snap-type: x mandatory;
+    -webkit-overflow-scrolling: touch;
+    scroll-behavior: smooth;
+    margin: 0 -6px;
+}
+
+/* Карточка бумаги внутри карусели */
+.chat-card {
+    min-width: 148px;
+    max-width: 158px;
+    background: #F2F2F7;
+    border-radius: 12px;
+    padding: 14px 12px;
+    scroll-snap-align: center;
+    flex-shrink: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    box-shadow: 0 1px 4px rgba(0, 0, 0, 0.06);
+    transition: transform 0.2s ease;
+}
+
+.chat-card:active {
+    transform: scale(0.97);
+}
+
+/* Логотип компании в карточке */
+.chat-card-logo {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 16px;
+    font-weight: 700;
+    color: #fff;
+    overflow: hidden;
+    background: #E5E5EA;
+}
+
+/* Логотип-изображение в карточке чата */
+.chat-card-logo img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 50%;
+}
+
+.chat-card-logo.green {
+    background: linear-gradient(135deg, #34C759, #30D158);
+}
+
+.chat-card-logo.red {
+    background: linear-gradient(135deg, #FF3B30, #FF6B6B);
+}
+
+.chat-card-logo.blue {
+    background: linear-gradient(135deg, #007AFF, #5AC8FA);
+}
+
+.chat-card-logo.purple {
+    background: linear-gradient(135deg, #7C3AED, #A855F7);
+}
+
+.chat-card-name {
+    font-size: 13px;
+    font-weight: 600;
+    color: #000;
+    text-align: center;
+}
+
+.chat-card-info {
+    font-size: 12px;
+    color: #8E8E93;
+    text-align: center;
+}
+
+.chat-card-btn {
+    padding: 5px 14px;
+    border-radius: 14px;
+    border: none;
+    background: #007AFF;
+    color: #fff;
+    font-size: 12px;
+    font-weight: 500;
+    cursor: pointer;
+    font-family: inherit;
+    transition: background 0.2s ease;
+}
+
+.chat-card-btn:hover {
+    background: #0066D6;
+}
+
+/* Большая карточка внутри чата */
+.chat-feature-card {
+    background: linear-gradient(135deg, #1a1a3e 0%, #4A3BFF 50%, #8B5CF6 100%);
+    border-radius: 12px;
+    padding: 16px;
+    color: #fff;
+    position: relative;
+    overflow: hidden;
+    margin-top: 10px;
+}
+
+.chat-feature-card::before {
+    content: '';
+    position: absolute;
+    top: -20%;
+    right: -10%;
+    width: 80px;
+    height: 80px;
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 50%;
+}
+
+.chat-feature-title {
+    font-size: 15px;
+    font-weight: 700;
+    margin-bottom: 4px;
+}
+
+.chat-feature-subtitle {
+    font-size: 13px;
+    opacity: 0.8;
+    margin-bottom: 10px;
+}
+
+/* Мини-график (CSS-линия) */
+.chat-mini-chart {
+    height: 30px;
+    display: flex;
+    align-items: flex-end;
+    gap: 2px;
+    margin-bottom: 10px;
+}
+
+.chat-mini-chart .bar {
+    width: 6px;
+    border-radius: 2px 2px 0 0;
+    transition: height 0.3s ease;
+}
+
+.chat-mini-chart .bar.green {
+    background: #34C759;
+}
+
+.chat-mini-chart .bar.red {
+    background: #FF3B30;
+}
+
+.chat-feature-btn {
+    display: inline-block;
+    padding: 6px 16px;
+    border-radius: 14px;
+    border: none;
+    background: rgba(255, 255, 255, 0.2);
+    color: #fff;
+    font-size: 12px;
+    font-weight: 500;
+    cursor: pointer;
+    font-family: inherit;
+    backdrop-filter: blur(4px);
+    transition: background 0.2s ease;
+}
+
+.chat-feature-btn:hover {
+    background: rgba(255, 255, 255, 0.3);
+}
+
+/* ============================================================
+   ЭКРАН 4: ПОКУПКА
+   ============================================================ */
+
+/* --- Хедер покупки --- */
+.buy-header {
+    display: flex;
+    align-items: center;
+    padding: 58px 16px 12px;
+    background: #F2F2F7;
+    gap: 8px;
+    flex-shrink: 0;
+}
+
+.buy-header-center {
+    flex: 1;
+    text-align: center;
+}
+
+.buy-header-title {
+    font-size: 17px;
+    font-weight: 600;
+    color: #000;
+}
+
+.buy-header-spacer {
+    width: 36px;
+}
+
+/* --- Контент --- */
+.buy-content {
+    flex: 1;
+    overflow-y: auto;
+    padding: 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    background: #F2F2F7;
+    -webkit-overflow-scrolling: touch;
+}
+
+/* --- Белая карточка --- */
+.buy-card {
+    background: #FFFFFF;
+    border-radius: 16px;
+    padding: 16px;
+    box-shadow: 0 1px 4px rgba(0, 0, 0, 0.04);
+}
+
+/* --- Блок счета --- */
+.buy-account {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.buy-account-icon {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background: #007AFF;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 18px;
+    font-weight: 700;
+    color: #fff;
+    flex-shrink: 0;
+}
+
+.buy-account-info {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+}
+
+.buy-account-label {
+    font-size: 14px;
+    color: #007AFF;
+    font-weight: 500;
+}
+
+.buy-account-balance {
+    font-size: 20px;
+    font-weight: 700;
+    color: #000;
+}
+
+/* --- Разделитель --- */
+.buy-divider {
+    height: 1px;
+    background: #F2F2F7;
+    margin: 12px 0;
+}
+
+/* --- Текущая позиция --- */
+.buy-position {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+}
+
+.buy-position-label {
+    font-size: 12px;
+    color: #8E8E93;
+}
+
+.buy-position-value {
+    font-size: 15px;
+    color: #000;
+    font-weight: 500;
+}
+
+/* --- Блок актива --- */
+.buy-asset {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.buy-asset-icon {
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    overflow: hidden;
+    flex-shrink: 0;
+    background: #E5E5EA;
+}
+
+.buy-asset-icon img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 50%;
+}
+
+.buy-asset-info {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+}
+
+.buy-asset-name {
+    font-size: 17px;
+    font-weight: 600;
+    color: #000;
+}
+
+.buy-asset-price-label {
+    font-size: 14px;
+    color: #8E8E93;
+}
+
+/* --- Цена последней сделки --- */
+.buy-last-price {
+    font-size: 13px;
+    color: #8E8E93;
+    padding: 0 4px;
+}
+
+/* --- Параметры заявки --- */
+.buy-params {
+    display: flex;
+    gap: 10px;
+}
+
+.buy-param-card {
+    flex: 1;
+    background: #FFFFFF;
+    border-radius: 12px;
+    padding: 14px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    box-shadow: 0 1px 4px rgba(0, 0, 0, 0.04);
+}
+
+.buy-param-label {
+    font-size: 13px;
+    color: #000;
+    font-weight: 500;
+}
+
+.buy-param-info {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 14px;
+    height: 14px;
+    border-radius: 50%;
+    border: 1px solid #8E8E93;
+    font-size: 9px;
+    color: #8E8E93;
+    vertical-align: middle;
+    line-height: 1;
+}
+
+.buy-param-value {
+    font-size: 14px;
+    color: #8E8E93;
+    font-weight: 500;
+}
+
+.buy-param-value.blue {
+    color: #007AFF;
+}
+
+/* --- Поле ввода суммы --- */
+.buy-amount-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: #FFFFFF;
+    border-radius: 12px;
+    padding: 14px 16px;
+    box-shadow: 0 1px 4px rgba(0, 0, 0, 0.04);
+}
+
+.buy-amount-label {
+    font-size: 15px;
+    color: #007AFF;
+    font-weight: 500;
+}
+
+.buy-amount-input {
+    border: none;
+    outline: none;
+    font-size: 15px;
+    color: #000;
+    text-align: right;
+    background: transparent;
+    font-family: inherit;
+    width: 120px;
+}
+
+.buy-amount-input::placeholder {
+    color: #C7C7CC;
+}
+
+/* --- Кнопка отправки --- */
+.buy-submit-area {
+    padding: 12px 16px 32px;
+    background: #F2F2F7;
+    flex-shrink: 0;
+}
+
+.buy-submit-btn {
+    width: 100%;
+    padding: 16px;
+    border-radius: 14px;
+    border: none;
+    background: #007AFF;
+    color: #fff;
+    font-size: 17px;
+    font-weight: 600;
+    cursor: pointer;
+    font-family: inherit;
+    transition: background 0.2s ease, opacity 0.2s ease;
+}
+
+.buy-submit-btn:disabled {
+    background: #007AFF;
+    opacity: 0.4;
+    cursor: not-allowed;
+}
+
+.buy-submit-btn:not(:disabled):hover {
+    background: #0066D6;
+}
+
+.buy-submit-btn:not(:disabled):active {
+    transform: scale(0.98);
+}
+
+/* --- Оверлей успешной заявки --- */
+.buy-success-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(255, 255, 255, 0.95);
+    backdrop-filter: blur(8px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 50;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.3s ease;
+}
+
+.buy-success-overlay.visible {
+    opacity: 1;
+    pointer-events: auto;
+}
+
+.buy-success-content {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+    padding: 32px;
+    text-align: center;
+    animation: successPop 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+@keyframes successPop {
+    from {
+        opacity: 0;
+        transform: scale(0.8);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+.buy-success-checkmark {
+    width: 72px;
+    height: 72px;
+    border-radius: 50%;
+    background: rgba(52, 199, 89, 0.1);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 8px;
+}
+
+.buy-success-checkmark .check-circle {
+    stroke-dasharray: 140;
+    stroke-dashoffset: 140;
+    animation: drawCircle 0.6s ease forwards 0.2s;
+}
+
+.buy-success-checkmark .check-path {
+    stroke-dasharray: 40;
+    stroke-dashoffset: 40;
+    animation: drawCheck 0.4s ease forwards 0.6s;
+}
+
+@keyframes drawCircle {
+    to { stroke-dashoffset: 0; }
+}
+
+@keyframes drawCheck {
+    to { stroke-dashoffset: 0; }
+}
+
+.buy-success-title {
+    font-size: 22px;
+    font-weight: 700;
+    color: #000;
+}
+
+.buy-success-text {
+    font-size: 15px;
+    color: #000;
+    font-weight: 500;
+}
+
+.buy-success-detail {
+    font-size: 13px;
+    color: #8E8E93;
+    margin-top: 4px;
+}
+
+/* ============================================================
+   АДАПТИВНОСТЬ (для маленьких экранов)
+   ============================================================ */
+@media (max-height: 900px) {
+    .phone-frame {
+        height: 95vh;
+        width: calc(95vh * 393 / 852);
+    }
+}
+
+@media (max-width: 420px) {
+    .phone-frame {
+        width: 100vw;
+        height: 100vh;
+        border-radius: 0;
+        box-shadow: none;
+    }
+
+    .dynamic-island {
+        display: none;
+    }
+
+    .status-bar {
+        padding-top: 10px;
+    }
+
+    .chat-header {
+        padding-top: 10px;
+    }
+}
