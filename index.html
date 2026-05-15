@@ -40,56 +40,68 @@
 
         <!-- Заголовок портфеля -->
         <div class="portfolio-header">
+            <button class="portfolio-back-btn">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+                    <path d="M15 18l-6-6 6-6" stroke="#007AFF" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+            </button>
             <h1 class="portfolio-title">Инвестиции</h1>
-            <div class="portfolio-subtitle">Брокерский счет | Рубли</div>
         </div>
 
-        <!-- Баланс -->
-        <div class="portfolio-balance">
+        <!-- Подзаголовок и Баланс -->
+        <div class="portfolio-balance-block">
+            <div class="portfolio-subtitle">Брокерский счёт | Рубли</div>
             <div class="balance-amount">6 630,82 ₽</div>
             <div class="balance-change">
-                <span class="change-arrow">↓</span>
-                <span class="change-amount">948,52 ₽</span>
-                <span class="change-percent">(27,16%)</span>
-                <span class="change-period">За всё время</span>
-                <span class="info-icon">ⓘ</span>
+                <div class="change-text">
+                    <span class="change-arrow">↓</span>
+                    <span class="change-amount">948,52 ₽</span>
+                    <span class="change-percent">(27,16%)</span>
+                    <span class="change-period">За всё время</span>
+                </div>
+                <span class="info-icon">
+                    <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+                        <circle cx="8" cy="8" r="7" stroke="#8E8E93" stroke-width="1.2" fill="none"/>
+                        <path d="M8 7v4M8 5.5v0" stroke="#8E8E93" stroke-width="1.2" stroke-linecap="round"/>
+                    </svg>
+                </span>
             </div>
         </div>
 
         <!-- Быстрые действия -->
         <div class="quick-actions">
             <button class="quick-action-btn">
-                <div class="qa-icon qa-orders">
+                <div class="qa-icon">
                     <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
-                        <rect x="3" y="4" width="14" height="2" rx="1" fill="#fff"/>
-                        <rect x="3" y="9" width="14" height="2" rx="1" fill="#fff"/>
-                        <rect x="3" y="14" width="10" height="2" rx="1" fill="#fff"/>
+                        <rect x="3" y="4" width="14" height="2" rx="1" fill="#007AFF"/>
+                        <rect x="3" y="9" width="14" height="2" rx="1" fill="#007AFF"/>
+                        <rect x="3" y="14" width="10" height="2" rx="1" fill="#007AFF"/>
                     </svg>
                 </div>
                 <span class="qa-label">Заявки</span>
             </button>
             <button class="quick-action-btn">
-                <div class="qa-icon qa-deposit">
+                <div class="qa-icon">
                     <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
-                        <path d="M10 4v12M6 10l4 4 4-4" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                        <path d="M10 4v12M6 10l4 4 4-4" stroke="#007AFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
                     </svg>
                 </div>
                 <span class="qa-label">Пополнить</span>
             </button>
             <button class="quick-action-btn">
-                <div class="qa-icon qa-analytics">
+                <div class="qa-icon">
                     <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
-                        <polyline points="3,14 7,8 11,11 17,4" stroke="#fff" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+                        <polyline points="3,14 7,8 11,11 17,4" stroke="#34C759" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
                     </svg>
                 </div>
                 <span class="qa-label">Аналитика</span>
             </button>
             <button class="quick-action-btn">
-                <div class="qa-icon qa-more">
+                <div class="qa-icon">
                     <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
-                        <circle cx="5" cy="10" r="1.5" fill="#fff"/>
-                        <circle cx="10" cy="10" r="1.5" fill="#fff"/>
-                        <circle cx="15" cy="10" r="1.5" fill="#fff"/>
+                        <circle cx="5" cy="10" r="1.5" fill="#8E8E93"/>
+                        <circle cx="10" cy="10" r="1.5" fill="#8E8E93"/>
+                        <circle cx="15" cy="10" r="1.5" fill="#8E8E93"/>
                     </svg>
                 </div>
                 <span class="qa-label">Ещё</span>
@@ -100,15 +112,42 @@
         <div class="content-scroll">
             <!-- Баннеры -->
             <div class="banners-scroll">
-                <div class="banner-card banner-dark">
-                    <div class="banner-badge">Новое</div>
-                    <div class="banner-text">Новое приложение<br>Инвестиции 2.0</div>
-                    <div class="banner-subtext">Обновлённый интерфейс</div>
+                <div class="banner-card">
+                    <!-- Геометрические фигуры на фоне -->
+                    <svg class="banner-geo" width="260" height="140" viewBox="0 0 260 140" fill="none" preserveAspectRatio="none">
+                        <circle cx="200" cy="35" r="40" fill="rgba(255,255,255,0.06)"/>
+                        <circle cx="230" cy="70" r="25" fill="rgba(255,255,255,0.04)"/>
+                        <polygon points="50,10 70,50 30,50" fill="rgba(255,255,255,0.05)"/>
+                        <rect x="140" y="5" width="30" height="30" rx="8" transform="rotate(15 155 20)" fill="rgba(255,255,255,0.04)"/>
+                        <!-- Звезда с восклицательным знаком -->
+                        <g transform="translate(180, 25)">
+                            <polygon points="20,0 25,14 40,14 28,23 33,38 20,28 7,38 12,23 0,14 15,14" fill="rgba(255,255,255,0.1)"/>
+                            <text x="20" y="27" text-anchor="middle" fill="rgba(255,255,255,0.2)" font-size="16" font-weight="700">!</text>
+                        </g>
+                    </svg>
+                    <div class="banner-content">
+                        <div class="banner-badge">Новое</div>
+                        <div class="banner-text">Новое приложение<br>Инвестиции 2.0</div>
+                        <div class="banner-subtext">Обновлённый интерфейс</div>
+                    </div>
                 </div>
-                <div class="banner-card banner-purple">
-                    <div class="banner-badge">Аналитика</div>
-                    <div class="banner-text">Аналитика<br>портфеля</div>
-                    <div class="banner-subtext">Подробный разбор</div>
+                <div class="banner-card">
+                    <svg class="banner-geo" width="260" height="140" viewBox="0 0 260 140" fill="none" preserveAspectRatio="none">
+                        <circle cx="60" cy="40" r="35" fill="rgba(255,255,255,0.06)"/>
+                        <circle cx="220" cy="30" r="20" fill="rgba(255,255,255,0.04)"/>
+                        <rect x="160" y="10" width="40" height="40" rx="10" transform="rotate(-10 180 30)" fill="rgba(255,255,255,0.05)"/>
+                        <polygon points="100,5 115,35 85,35" fill="rgba(255,255,255,0.04)"/>
+                        <!-- Абстрактная 3D-иконка -->
+                        <g transform="translate(170, 15)">
+                            <circle cx="18" cy="18" r="16" fill="rgba(255,255,255,0.08)" stroke="rgba(255,255,255,0.12)" stroke-width="1.5"/>
+                            <path d="M12 18l4 4 8-8" stroke="rgba(255,255,255,0.2)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                        </g>
+                    </svg>
+                    <div class="banner-content">
+                        <div class="banner-badge">Аналитика</div>
+                        <div class="banner-text">Аналитика<br>портфеля</div>
+                        <div class="banner-subtext">Подробный разбор</div>
+                    </div>
                 </div>
             </div>
 
@@ -116,7 +155,15 @@
             <div class="filters-row">
                 <button class="filter-icon-btn">
                     <svg width="18" height="18" viewBox="0 0 18 18" fill="none">
-                        <path d="M3 4h12M5 9h8M7 14h4" stroke="#8E8E93" stroke-width="1.5" stroke-linecap="round"/>
+                        <!-- Ползунок 1 -->
+                        <line x1="2" y1="4" x2="16" y2="4" stroke="#007AFF" stroke-width="1.5" stroke-linecap="round"/>
+                        <circle cx="6" cy="4" r="2.5" fill="#FFFFFF" stroke="#007AFF" stroke-width="1.5"/>
+                        <!-- Ползунок 2 -->
+                        <line x1="2" y1="9" x2="16" y2="9" stroke="#007AFF" stroke-width="1.5" stroke-linecap="round"/>
+                        <circle cx="12" cy="9" r="2.5" fill="#FFFFFF" stroke="#007AFF" stroke-width="1.5"/>
+                        <!-- Ползунок 3 -->
+                        <line x1="2" y1="14" x2="16" y2="14" stroke="#007AFF" stroke-width="1.5" stroke-linecap="round"/>
+                        <circle cx="8" cy="14" r="2.5" fill="#FFFFFF" stroke="#007AFF" stroke-width="1.5"/>
                     </svg>
                 </button>
                 <button class="filter-chip active">Все</button>
@@ -130,7 +177,20 @@
                 <h3 class="asset-section-title">Валюта и металлы</h3>
                 <div class="portfolio-asset">
                     <div class="pa-left">
-                        <div class="pa-icon pa-icon-rub">🇷🇺</div>
+                        <div class="pa-icon pa-icon-flag">
+                            <!-- Круглый флаг России: белая, синяя, красная полосы -->
+                            <svg width="36" height="36" viewBox="0 0 36 36" fill="none">
+                                <circle cx="18" cy="18" r="17" fill="#F2F2F7" stroke="#E5E5EA" stroke-width="1"/>
+                                <clipPath id="flagClip">
+                                    <circle cx="18" cy="18" r="16"/>
+                                </clipPath>
+                                <g clip-path="url(#flagClip)">
+                                    <rect x="2" y="2" width="32" height="11" fill="#FFFFFF"/>
+                                    <rect x="2" y="13" width="32" height="11" fill="#0039A6"/>
+                                    <rect x="2" y="24" width="32" height="11" fill="#D52B1E"/>
+                                </g>
+                            </svg>
+                        </div>
                         <div class="pa-info">
                             <span class="pa-name">Российский рубль</span>
                         </div>
@@ -147,10 +207,11 @@
                 <!-- Аренадата -->
                 <div class="portfolio-asset">
                     <div class="pa-left">
-                        <div class="pa-icon pa-icon-green"><img src="images/arenadata.png" alt="Аренадата"></div>
+                        <div class="pa-icon pa-icon-logo"><img src="images/arenadata.png" alt="Аренадата"></div>
                         <div class="pa-info">
                             <span class="pa-name">Аренадата</span>
-                            <span class="pa-details">9 шт. · 125,96 ₽ → 96,08 ₽</span>
+                            <span class="pa-detail-qty">9 шт.</span>
+                            <span class="pa-detail-price">125,96 ₽ → 96,08 ₽</span>
                         </div>
                     </div>
                     <div class="pa-right">
@@ -161,10 +222,11 @@
                 <!-- НЛМК -->
                 <div class="portfolio-asset">
                     <div class="pa-left">
-                        <div class="pa-icon pa-icon-blue"><img src="images/nlmk.png" alt="НЛМК"></div>
+                        <div class="pa-icon pa-icon-logo"><img src="images/nlmk.png" alt="НЛМК"></div>
                         <div class="pa-info">
                             <span class="pa-name">НЛМК</span>
-                            <span class="pa-details">20 шт. · 117,92 ₽ → 83,94 ₽</span>
+                            <span class="pa-detail-qty">20 шт.</span>
+                            <span class="pa-detail-price">117,92 ₽ → 83,94 ₽</span>
                         </div>
                     </div>
                     <div class="pa-right">
@@ -177,7 +239,7 @@
             <!-- Плавающая кнопка -->
             <div class="sort-button">
                 <svg width="14" height="14" viewBox="0 0 14 14" fill="none">
-                    <path d="M7 2v10M4 5l3-3 3 3" stroke="#007AFF" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                    <path d="M7 11V3M4 6l3-3 3 3" stroke="#FFFFFF" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
                 </svg>
                 По названию
             </div>
@@ -255,10 +317,10 @@
                     <line x1="10.5" y1="10.5" x2="15" y2="15" stroke="#8E8E93" stroke-width="1.5" stroke-linecap="round"/>
                 </svg>
                 <input type="text" class="search-input" placeholder="Компания, бумага, тикер, ISIN" readonly>
+                <button class="ai-button" id="ai-button" title="ИИ-Ассистент">
+                    <span class="ai-sparkle">✨</span>
+                </button>
             </div>
-            <button class="ai-button" id="ai-button" title="ИИ-Ассистент">
-                <span class="ai-sparkle">✨</span>
-            </button>
         </div>
 
         <!-- Табы -->
@@ -277,18 +339,39 @@
             <div class="cards-scroll">
                 <div class="card card-gradient">
                     <div class="card-badge">Облигации</div>
-                    <div class="card-text">Совкомбанк Факторинг 2Р-06</div>
-                    <div class="card-yield">Доходность до <strong>13,86%</strong></div>
+                    <div class="card-body">
+                        <div class="card-left">
+                            <div class="card-text">Совкомбанк Факторинг 2Р-06</div>
+                            <div class="card-yield">Доходность до <strong>13,86%</strong></div>
+                        </div>
+                        <div class="card-right">
+                            <span class="card-emoji">🧮</span>
+                        </div>
+                    </div>
                 </div>
                 <div class="card card-blue">
                     <div class="card-badge">Акции</div>
-                    <div class="card-text">Сбербанк (SBER)</div>
-                    <div class="card-yield">Дивиденды <strong>18,2 ₽/акция</strong></div>
+                    <div class="card-body">
+                        <div class="card-left">
+                            <div class="card-text">Сбербанк (SBER)</div>
+                            <div class="card-yield">Дивиденды <strong>18,2 ₽/акция</strong></div>
+                        </div>
+                        <div class="card-right">
+                            <span class="card-emoji">📈</span>
+                        </div>
+                    </div>
                 </div>
                 <div class="card card-green">
                     <div class="card-badge">Фонды</div>
-                    <div class="card-text">Тинькофф Вечный портфель</div>
-                    <div class="card-yield">Прирост <strong>+24,5%</strong> за год</div>
+                    <div class="card-body">
+                        <div class="card-left">
+                            <div class="card-text">Тинькофф Вечный портфель</div>
+                            <div class="card-yield">Прирост <strong>+24,5%</strong> за год</div>
+                        </div>
+                        <div class="card-right">
+                            <span class="card-emoji">🏦</span>
+                        </div>
+                    </div>
                 </div>
             </div>
 
@@ -296,50 +379,54 @@
             <div class="section-header">
                 <h2 class="section-title">Обзор</h2>
             </div>
-            <div class="overview-card">
-                <h3 class="overview-title">Топ покупок</h3>
-                <div class="asset-list">
-                    <div class="asset-item">
-                        <div class="asset-item-left">
+            <div class="overview-carousel">
+                <div class="overview-card">
+                    <h3 class="overview-title">Топ покупок</h3>
+                    <div class="asset-list">
+                        <div class="asset-item">
                             <div class="asset-logo"><img src="images/novatek.png" alt="Новатэк"></div>
                             <div class="asset-info">
                                 <span class="asset-name">Новатэк</span>
-                                <span class="asset-ticker">NVTK</span>
+                                <span class="asset-change-inline negative">-13,8 ₽ -1,2%</span>
                             </div>
                         </div>
-                        <div class="asset-price">
-                            <span class="price-value">1 284,0 ₽</span>
-                            <span class="price-change negative">-1,2%</span>
-                        </div>
-                    </div>
-                    <div class="asset-item">
-                        <div class="asset-item-left">
+                        <div class="asset-item">
                             <div class="asset-logo"><img src="images/sovcombak_factoring.png" alt="Совкомбанк Факторинг"></div>
                             <div class="asset-info">
                                 <span class="asset-name">Совкомбанк Факторинг 28.04.27</span>
-                                <span class="asset-ticker">Облигация</span>
+                                <span class="asset-change-inline positive">+0,4%</span>
                             </div>
                         </div>
-                        <div class="asset-price">
-                            <span class="price-value">98,2%</span>
-                            <span class="price-change positive">+0,4%</span>
-                        </div>
-                    </div>
-                    <div class="asset-item">
-                        <div class="asset-item-left">
+                        <div class="asset-item">
                             <div class="asset-logo"><img src="images/kontrada_capital.png" alt="Контрада Капитал"></div>
                             <div class="asset-info">
                                 <span class="asset-name">Контрада Капитал — ВДО</span>
-                                <span class="asset-ticker">Облигация</span>
+                                <span class="asset-change-inline positive">+0,8%</span>
                             </div>
                         </div>
-                        <div class="asset-price">
-                            <span class="price-value">1 012,5 ₽</span>
-                            <span class="price-change positive">+0,8%</span>
+                    </div>
+                    <button class="see-all-btn">Смотреть все →</button>
+                </div>
+                <div class="overview-card">
+                    <h3 class="overview-title">Топ продаж</h3>
+                    <div class="asset-list">
+                        <div class="asset-item">
+                            <div class="asset-logo"><img src="images/sber.png" alt="Сбербанк"></div>
+                            <div class="asset-info">
+                                <span class="asset-name">Сбербанк</span>
+                                <span class="asset-change-inline negative">-2,5 ₽ -0,8%</span>
+                            </div>
+                        </div>
+                        <div class="asset-item">
+                            <div class="asset-logo"><img src="images/lukoil.png" alt="Лукойл"></div>
+                            <div class="asset-info">
+                                <span class="asset-name">Лукойл</span>
+                                <span class="asset-change-inline positive">+45,0 ₽ +0,6%</span>
+                            </div>
                         </div>
                     </div>
+                    <button class="see-all-btn">Смотреть все →</button>
                 </div>
-                <button class="see-all-btn">Смотреть все →</button>
             </div>
         </div>
 

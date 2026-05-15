@@ -598,4 +598,4 @@ function initDragScroll(carousel) {
     carousel.style.cursor = 'grab';
 }
 
-document.querySelectorAll('.cards-scroll, .banners-scroll').forEach(initDragScroll);
+document.querySelectorAll('.cards-scroll, .banners-scroll, .overview-carousel').forEach(initDragScroll);
