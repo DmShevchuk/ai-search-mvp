@@ -264,8 +264,8 @@ const chatResponses = [
             return hasBond && hasYield;
         },
         response: {
-            text: 'Обратите внимание на свежий выпуск: Совкомбанк Факторинг 2Р-06. Доходность до 13,86%, надежный эмитент. Также из ВДО популярна Контрада Капитал. Добавить что-то из этого в портфель?',
-            rich: null
+            text: 'Вот облигации с высокой доходностью, на которые стоит обратить внимание:',
+            rich: 'bonds-carousel'
         }
     },
 
@@ -340,7 +340,16 @@ const chatResponses = [
         }
     },
 
-    // --- 9. Купить / рекомендация ---
+    // --- 9. Голубые фишки ---
+    {
+        match: (msg) => /голуб.*фиш|blue.?chip|фишк/i.test(msg),
+        response: {
+            text: 'Голубые фишки — самые ликвидные и надёжные акции на рынке. Вот лидеры:',
+            rich: 'bluechips-carousel'
+        }
+    },
+
+    // --- 10. Купить / рекомендация ---
     {
         match: (msg) => /купить|рекоменд|посовет|что.*взять|во.*что.*влож/i.test(msg),
         response: {
@@ -459,6 +468,37 @@ function generateRichContent(type) {
                         <div class="chat-card-name">Новатэк</div>
                         <div class="chat-card-info">Просадка, точка входа</div>
                         <button class="chat-card-btn" data-asset="Новатэк" data-price="1 284,0" data-logo="images/novatek.png">Купить</button>
+                    </div>
+                </div>
+            `;
+
+        // --- Карусель голубых фишек ---
+        case 'bluechips-carousel':
+            return `
+                <div class="chat-carousel">
+                    <div class="chat-card">
+                        <div class="chat-card-logo green"><img src="images/sber.png" alt="Сбербанк"></div>
+                        <div class="chat-card-name">Сбербанк</div>
+                        <div class="chat-card-info">SBER · 305,5 ₽</div>
+                        <button class="chat-card-btn" data-asset="Сбербанк" data-price="305,5" data-logo="images/sber.png">Купить</button>
+                    </div>
+                    <div class="chat-card">
+                        <div class="chat-card-logo yellow"><img src="images/yandex.png" alt="Яндекс"></div>
+                        <div class="chat-card-name">Яндекс</div>
+                        <div class="chat-card-info">YDEX · 4 120 ₽</div>
+                        <button class="chat-card-btn" data-asset="Яндекс" data-price="4 120" data-logo="images/yandex.png">Купить</button>
+                    </div>
+                    <div class="chat-card">
+                        <div class="chat-card-logo blue"><img src="images/gazprom.png" alt="Газпром"></div>
+                        <div class="chat-card-name">Газпром</div>
+                        <div class="chat-card-info">GAZP · 168,2 ₽</div>
+                        <button class="chat-card-btn" data-asset="Газпром" data-price="168,2" data-logo="images/gazprom.png">Купить</button>
+                    </div>
+                    <div class="chat-card">
+                        <div class="chat-card-logo red"><img src="images/lukoil.png" alt="Лукойл"></div>
+                        <div class="chat-card-name">Лукойл</div>
+                        <div class="chat-card-info">LKOH · 7 850 ₽</div>
+                        <button class="chat-card-btn" data-asset="Лукойл" data-price="7 850" data-logo="images/lukoil.png">Купить</button>
                     </div>
                 </div>
             `;

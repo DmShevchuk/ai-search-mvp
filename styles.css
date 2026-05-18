@@ -1236,6 +1236,10 @@ body {
     background: linear-gradient(135deg, #7C3AED, #A855F7);
 }
 
+.chat-card-logo.yellow {
+    background: linear-gradient(135deg, #FF9500, #FFCC00);
+}
+
 .chat-card-name {
     font-size: 13px;
     font-weight: 600;
